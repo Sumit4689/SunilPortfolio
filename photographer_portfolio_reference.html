@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Bebas+Neue&family=DM+Sans:wght@300;400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-dim: #8a6f2e;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --off-white: #e8e4dc;
+    --muted: #888;
+  }
+
+  body {
+    background: var(--dark);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--off-white);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-end;
+    padding: 4rem 3rem;
+    overflow: hidden;
+    background: var(--dark);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    opacity: 0.12;
+  }
+
+  .hero-img {
+    background: var(--dark3);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-img:nth-child(1) { background: linear-gradient(135deg, #1a1a1a 0%, #2a2018 100%); }
+  .hero-img:nth-child(2) { background: linear-gradient(135deg, #141414 0%, #1a1a2a 100%); }
+  .hero-img:nth-child(3) { background: linear-gradient(135deg, #1a1a1a 0%, #1a2018 100%); }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.2) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    max-width: 380px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--off-white);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 0.5px solid rgba(201,168,76,0.4);
+    padding: 1rem 2rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .hero-cta:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    right: 3rem;
+    bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  .scroll-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+
+  section { padding: 6rem 3rem; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+  }
+
+  .section-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .section-info p {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.25rem;
+  }
+
+  .gallery {
+    background: var(--dark2);
+  }
+
+  .gallery-filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 0.5px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .masonry {
+    columns: 3;
+    gap: 3px;
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 3px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .masonry-item-inner {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masonry-item-inner:hover .img-overlay {
+    opacity: 1;
+  }
+
+  .img-placeholder {
+    width: 100%;
+    display: block;
+  }
+
+  .img-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .img-overlay span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--off-white);
+  }
+
+  .img-overlay small {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.2rem;
+  }
+
+  .videos { background: var(--dark); }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3px;
+  }
+
+  .video-card {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    background: var(--dark3);
+  }
+
+  .video-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .video-thumb:hover .play-btn {
+    transform: scale(1.1);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .play-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem;
+    transition: all 0.3s;
+    z-index: 2;
+    padding-left: 4px;
+  }
+
+  .video-meta {
+    padding: 1rem;
+    border-top: 0.5px solid rgba(255,255,255,0.06);
+  }
+
+  .video-meta h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .video-meta span {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .services { background: var(--dark2); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+  }
+
+  .service-card {
+    padding: 2.5rem 2rem;
+    border: 0.5px solid rgba(255,255,255,0.05);
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    background: rgba(201,168,76,0.04);
+  }
+
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 1.5rem;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .service-price {
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .contact { background: var(--dark); }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-text h2 em { font-style: italic; color: var(--gold); }
+
+  .contact-text p {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 38px;
+    height: 38px;
+    border: 0.5px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+  }
+
+  .social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    color: var(--off-white);
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .submit-btn {
+    margin-top: 0.5rem;
+    padding: 1rem 2rem;
+    background: transparent;
+    border: 0.5px solid var(--gold);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    align-self: flex-start;
+  }
+
+  .submit-btn:hover {
+    background: rgba(201,168,76,0.1);
+    color: var(--off-white);
+  }
+
+  footer {
+    padding: 2rem 3rem;
+    border-top: 0.5px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .gold-line {
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    vertical-align: middle;
+    margin: 0 0.5rem;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .masonry { columns: 2; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Aryan Visual</div>
+  <ul class="nav-links">
+    <li><a href="#">Work</a></li>
+    <li><a href="#">Films</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="hero-img"></div>
+    <div class="hero-img"></div>
+    <div class="hero-img"></div>
+  </div>
+  <div class="grain"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Photographer · Filmmaker · Editor</div>
+    <h1 class="hero-title">Capturing <em>moments</em><br>that last forever</h1>
+    <p class="hero-sub">Visual storytelling through the lens — from still frames to cinematic films that move and inspire.</p>
+    <button class="hero-cta">View Portfolio &#8594;</button>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</div>
+
+<section class="gallery">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <div class="section-info">
+      <h2>Photography</h2>
+      <p>Selected Works</p>
+    </div>
+  </div>
+  <div class="gallery-filters">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Portrait</button>
+    <button class="filter-btn">Landscape</button>
+    <button class="filter-btn">Events</button>
+    <button class="filter-btn">Editorial</button>
+  </div>
+  <div class="masonry">
+    <div class="masonry-item">
+      <div class="masonry-item-inner">
+        <svg class="img-placeholder" viewBox="0 0 400 550" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="550" fill="#1a1510"/>
+          <rect x="120" y="80" width="160" height="200" rx="80" fill="#2a2018" opacity="0.6"/>
+          <rect x="60" y="350" width="280" height="3" fill="#C9A84C" opacity="0.2"/>
+          <text x="200" y="480" text-anchor="middle" fill="#C9A84C" opacity="0.3" font-family="Georgia" font-size="11" letter-spacing="3">PORTRAIT</text>
+        </svg>
+        <div class="img-overlay"><span>Golden Hour</span><small>Portrait · 2024</small></div>
+      </div>
+    </div>
+    <div class="masonry-item">
+      <div class="masonry-item-inner">
+        <svg class="img-placeholder" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="280" fill="#0d1520"/>
+          <rect x="0" y="180" width="400" height="100" fill="#0a1018"/>
+          <circle cx="200" cy="120" r="60" fill="#1a2535" opacity="0.5"/>
+          <rect x="0" y="178" width="400" height="2" fill="#C9A84C" opacity="0.15"/>
+          <text x="200" y="250" text-anchor="middle" fill="#C9A84C" opacity="0.3" font-family="Georgia" font-size="11" letter-spacing="3">LANDSCAPE</text>
+        </svg>
+        <div class="img-overlay"><span>Still Waters</span><small>Landscape · 2024</small></div>
+      </div>
+    </div>
+    <div class="masonry-item">
+      <div class="masonry-item-inner">
+        <svg class="img-placeholder" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="480" fill="#150d0d"/>
+          <rect x="140" y="60" width="120" height="160" rx="60" fill="#2a1515" opacity="0.5"/>
+          <circle cx="200" cy="300" r="80" fill="#201010" opacity="0.4"/>
+          <text x="200" y="440" text-anchor="middle" fill="#C9A84C" opacity="0.3" font-family="Georgia" font-size="11" letter-spacing="3">EDITORIAL</text>
+        </svg>
+        <div class="img-overlay"><span>Crimson Dusk</span><small>Editorial · 2024</small></div>
+      </div>
+    </div>
+    <div class="masonry-item">
+      <div class="masonry-item-inner">
+        <svg class="img-placeholder" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="320" fill="#0d130d"/>
+          <rect x="0" y="200" width="400" height="120" fill="#081008"/>
+          <ellipse cx="200" cy="160" rx="150" ry="80" fill="#102010" opacity="0.5"/>
+          <text x="200" y="290" text-anchor="middle" fill="#C9A84C" opacity="0.3" font-family="Georgia" font-size="11" letter-spacing="3">LANDSCAPE</text>
+        </svg>
+        <div class="img-overlay"><span>Into the Wild</span><small>Landscape · 2024</small></div>
+      </div>
+    </div>
+    <div class="masonry-item">
+      <div class="masonry-item-inner">
+        <svg class="img-placeholder" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="600" fill="#12100a"/>
+          <rect x="100" y="50" width="200" height="280" rx="100" fill="#201e14" opacity="0.5"/>
+          <rect x="60" y="400" width="280" height="1" fill="#C9A84C" opacity="0.2"/>
+          <text x="200" y="540" text-anchor="middle" fill="#C9A84C" opacity="0.3" font-family="Georgia" font-size="11" letter-spacing="3">PORTRAIT</text>
+        </svg>
+        <div class="img-overlay"><span>Solitude</span><small>Portrait · 2024</small></div>
+      </div>
+    </div>
+    <div class="masonry-item">
+      <div class="masonry-item-inner">
+        <svg class="img-placeholder" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="260" fill="#0a0a14"/>
+          <rect x="0" y="0" width="400" height="260" fill="url(#cityGrad)"/>
+          <defs><linearGradient id="cityGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#0a0a14"/><stop offset="100%" stop-color="#14141f"/></linearGradient></defs>
+          <rect x="30" y="120" width="20" height="140" fill="#1a1a2a"/>
+          <rect x="70" y="90" width="30" height="170" fill="#1e1e2e"/>
+          <rect x="120" y="60" width="40" height="200" fill="#181828"/>
+          <rect x="180" y="40" width="50" height="220" fill="#1c1c2c"/>
+          <rect x="250" y="70" width="35" height="190" fill="#1a1a2a"/>
+          <rect x="310" y="100" width="25" height="160" fill="#181828"/>
+          <rect x="350" y="80" width="30" height="180" fill="#1c1c2c"/>
+          <text x="200" y="228" text-anchor="middle" fill="#C9A84C" opacity="0.3" font-family="Georgia" font-size="11" letter-spacing="3">URBAN</text>
+        </svg>
+        <div class="img-overlay"><span>City Lights</span><small>Urban · 2024</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="videos">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-info">
+      <h2>Film Work</h2>
+      <p>Cinematography & Editing</p>
+    </div>
+  </div>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-thumb" style="background: linear-gradient(135deg, #1a1510 0%, #2a1a0a 100%);">
+        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="225" fill="#1a1208"/>
+          <ellipse cx="200" cy="112" rx="180" ry="80" fill="#2a1e0c" opacity="0.4"/>
+          <rect x="0" y="180" width="400" height="45" fill="#120e04"/>
+        </svg>
+        <div class="play-btn">&#9654;</div>
+      </div>
+      <div class="video-meta">
+        <h4>Wedding in the Mountains</h4>
+        <span>Wedding Film · 12 min</span>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb" style="background: linear-gradient(135deg, #0d1520 0%, #0a1830 100%);">
+        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="225" fill="#0a1020"/>
+          <circle cx="200" cy="100" r="70" fill="#101828" opacity="0.5"/>
+          <rect x="0" y="160" width="400" height="65" fill="#060c18"/>
+        </svg>
+        <div class="play-btn">&#9654;</div>
+      </div>
+      <div class="video-meta">
+        <h4>Brand Identity: Noir Studio</h4>
+        <span>Commercial · 3 min</span>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb" style="background: linear-gradient(135deg, #0d150d 0%, #0a1a0a 100%);">
+        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="225" fill="#0a1008"/>
+          <ellipse cx="200" cy="90" rx="160" ry="60" fill="#101808" opacity="0.4"/>
+          <rect x="0" y="170" width="400" height="55" fill="#060c04"/>
+        </svg>
+        <div class="play-btn">&#9654;</div>
+      </div>
+      <div class="video-meta">
+        <h4>Forest Meditation — Short Film</h4>
+        <span>Narrative · 8 min</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-info">
+      <h2>Services</h2>
+      <p>What I Offer</p>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="0.8"/>
+        <circle cx="20" cy="20" r="8" stroke="currentColor" stroke-width="0.8"/>
+        <line x1="20" y1="2" x2="20" y2="8" stroke="currentColor" stroke-width="0.8"/>
+        <line x1="20" y1="32" x2="20" y2="38" stroke="currentColor" stroke-width="0.8"/>
+        <line x1="2" y1="20" x2="8" y2="20" stroke="currentColor" stroke-width="0.8"/>
+        <line x1="32" y1="20" x2="38" y2="20" stroke="currentColor" stroke-width="0.8"/>
+      </svg>
+      <h3>Photography</h3>
+      <p>Portraits, events, editorial, and landscape sessions crafted with intention and an eye for the extraordinary moment.</p>
+      <div class="service-price">Starting at &#8377;8,000</div>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="8" width="28" height="22" rx="2" stroke="currentColor" stroke-width="0.8"/>
+        <path d="M30 16l8-5v16l-8-5V16z" stroke="currentColor" stroke-width="0.8"/>
+        <circle cx="10" cy="19" r="3" stroke="currentColor" stroke-width="0.8"/>
+      </svg>
+      <h3>Videography</h3>
+      <p>Cinematic coverage of weddings, events, and branded content — every frame composed like a still photograph.</p>
+      <div class="service-price">Starting at &#8377;25,000</div>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="12" width="36" height="18" rx="2" stroke="currentColor" stroke-width="0.8"/>
+        <line x1="8" y1="20" x2="18" y2="20" stroke="currentColor" stroke-width="0.8"/>
+        <line x1="22" y1="20" x2="32" y2="20" stroke="currentColor" stroke-width="0.8"/>
+        <circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+        <line x1="12" y1="16" x2="12" y2="24" stroke="currentColor" stroke-width="0.8"/>
+        <line x1="28" y1="16" x2="28" y2="24" stroke="currentColor" stroke-width="0.8"/>
+      </svg>
+      <h3>Video Editing</h3>
+      <p>Post-production, color grading, and motion graphics — transforming raw footage into polished, emotive stories.</p>
+      <div class="service-price">Starting at &#8377;5,000</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <h2>Let's create<br>something <em>beautiful</em><br>together</h2>
+      <p>Available for projects worldwide. Based in Mumbai, India. Whether it's a wedding, a brand film, or a personal project — reach out and let's talk.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">Ig</a>
+        <a class="social-link" href="#">Yt</a>
+        <a class="social-link" href="#">Be</a>
+        <a class="social-link" href="#">Li</a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Priya Sharma" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="hello@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Project Type</label>
+        <select style="background:rgba(255,255,255,0.03);border:0.5px solid rgba(255,255,255,0.1);color:var(--off-white);padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;appearance:none;">
+          <option value="" style="background:#111">Select a service...</option>
+          <option value="photo" style="background:#111">Photography Session</option>
+          <option value="video" style="background:#111">Videography</option>
+          <option value="edit" style="background:#111">Video Editing</option>
+          <option value="wedding" style="background:#111">Wedding Coverage</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="submit-btn">Send Message &#8594;</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&#169; 2024 Aryan Visual <span class="gold-line"></span> All rights reserved</p>
+  <p style="font-size:0.65rem;letter-spacing:0.1em;">Mumbai, India</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
